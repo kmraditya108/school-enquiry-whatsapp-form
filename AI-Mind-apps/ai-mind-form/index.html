@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-MIND Digital School</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background-color: #0057B8;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      border: 3px solid #66B2FF;
+    }
+    .logo-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #e6f0fa;
+    }
+    .logo-img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      color: #113953;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      background-color: #fff;
+    }
+    input:focus, select:focus {
+      border-color: #0057B8;
+      box-shadow: 0 0 0 3px rgba(0, 87, 184, 0.12);
+    }
+    .map-section {
+      margin-bottom: 22px;
+    }
+    .map-link-wrapper {
+      display: block;
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid #0057B8;
+      text-decoration: none;
+      height: 155px;
+      background: #e6f0fa;
+    }
+    .map-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      pointer-events: none;
+    }
+    .map-overlay-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: #0057B8;
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: #FF6600;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: #e65c00;
+    }
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    .status-msg {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+    .qr-section {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 2px solid #e6f0fa;
+    }
+    .qr-btn {
+      background: #113953;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    #qrContainer {
+      margin-top: 12px;
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .card {
+        padding: 32px 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="logo-header">
+      <img src="logo.jpeg" alt="AI-MIND Digital School Logo" class="logo-img">
+    </div>
+
+    <form id="enquiryForm">
+      <div class="form-group">
+        <label for="studentName">Student Name *</label>
+        <input type="text" id="studentName" placeholder="Enter student full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="studentClass">Class *</label>
+        <select id="studentClass" required>
+          <option value="">-- Select Class --</option>
+          <option>Nursery</option>
+          <option>LKG</option>
+          <option>UKG</option>
+          <option>Class 1</option>
+          <option>Class 2</option>
+          <option>Class 3</option>
+          <option>Class 4</option>
+          <option>Class 5</option>
+          <option>Class 6</option>
+          <option>Class 7</option>
+          <option>Class 8</option>
+          <option>Class 9</option>
+          <option>Class 10</option>
+          <option>Class 11</option>
+          <option>Class 12</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="mobileNo">Mobile No. *</label>
+        <input type="tel" id="mobileNo" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required>
+      </div>
+
+      <div class="map-section">
+        <label>School Location (Tap map to open)</label>
+        <a href="https://maps.app.goo.gl/ejbARk3oFz4kYh5d7" target="_blank" class="map-link-wrapper">
+          <iframe
+            class="map-frame"
+            src="https://maps.google.com/maps?q=AI-MIND+Digital+School&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            loading="lazy">
+          </iframe>
+          <div class="map-overlay-badge">📍 Open in Google Maps</div>
+        </a>
+      </div>
+
+      <button type="submit" class="submit-btn">Submit Enquiry</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </form>
+
+    <div class="qr-section">
+      <button type="button" class="qr-btn" onclick="showQR()">Show Form QR Code</button>
+      <div id="qrContainer">
+        <p style="font-size: 12px; color: #555; margin-bottom: 8px;">Scan this QR code to open the form:</p>
+        <img id="qrImage" alt="Form QR Code" style="border: 1px solid #ccc; padding: 6px; border-radius: 8px;">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx7hWDHGjfQ3cPW5QzahHJBL48JdLJKlSHXnXzuiLMRWIng3hognZSQ45t7llXhNTtT/exec";
+
+    document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('studentName').value.trim();
+      const sClass = document.getElementById('studentClass').value;
+      const mobile = document.getElementById('mobileNo').value.trim();
+      const btn = document.querySelector('.submit-btn');
+      const statusEl = document.getElementById('statusMsg');
+
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.startsWith("YAHAN_")) {
+        statusEl.style.display = "block";
+        statusEl.style.color = "#c0392b";
+        statusEl.textContent = "Please set GOOGLE_SCRIPT_URL in index.html first.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+      statusEl.style.display = "none";
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          studentName: name,
+          studentClass: sClass,
+          mobileNo: mobile
+        })
+      })
+      .then(function() {
+        statusEl.style.display = "block";
+        statusEl.style.color = "#1e7e34";
+        statusEl.textContent = "Thank you! Your enquiry has been recorded.";
+        document.getElementById('enquiryForm').reset();
+      })
+      .catch(function() {
+        statusEl.style.display = "block";
+        statusEl.style.color = "#c0392b";
+        statusEl.textContent = "Submission error. Please try again.";
+      })
+      .finally(function() {
+        btn.disabled = false;
+        btn.textContent = "Submit Enquiry";
+      });
+    });
+
+    function showQR() {
+      const container = document.getElementById('qrContainer');
+      const qrImg = document.getElementById('qrImage');
+      const pageUrl = encodeURIComponent(window.location.href);
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${pageUrl}`;
+      container.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
